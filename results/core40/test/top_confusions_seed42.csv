@@ -1,0 +1,11 @@
+﻿group,seed,true_class,predicted_class,count,fraction_of_true_class
+G000,42,dog,cat,176,0.176
+G000,42,cat,dog,127,0.127
+G000,42,ship,airplane,103,0.103
+G000,42,bird,airplane,100,0.1
+G000,42,deer,bird,96,0.096
+G100,42,cat,dog,213,0.213
+G100,42,cat,bird,94,0.094
+G100,42,bird,airplane,73,0.073
+G100,42,deer,horse,71,0.071
+G100,42,dog,cat,68,0.068

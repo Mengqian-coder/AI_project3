@@ -1,0 +1,65 @@
+{
+  "status": "completed",
+  "test_set_evaluated": true,
+  "samples_per_model": 10000,
+  "models_evaluated": 6,
+  "selected_configuration": "G100",
+  "submission_seed": 42,
+  "groups": [
+    {
+      "group": "G000",
+      "n": 3,
+      "test_accuracy_mean": 0.7130666666666666,
+      "test_accuracy_sd": 0.006806124692755323,
+      "test_cross_entropy_mean": 0.9551052071889241,
+      "test_cross_entropy_sd": 0.14637579099306053,
+      "macro_f1_mean": 0.7117250801687247,
+      "macro_f1_sd": 0.005603974954552193
+    },
+    {
+      "group": "G100",
+      "n": 3,
+      "test_accuracy_mean": 0.7800666666666667,
+      "test_accuracy_sd": 0.002867635495200438,
+      "test_cross_entropy_mean": 0.6513091634114584,
+      "test_cross_entropy_sd": 0.012719675548709501,
+      "macro_f1_mean": 0.7777148924239053,
+      "macro_f1_sd": 0.00500140177845551
+    }
+  ],
+  "paired": {
+    "pairs": [
+      {
+        "seed": 42,
+        "baseline_accuracy": 0.7197,
+        "candidate_accuracy": 0.7774,
+        "gain_pp": 5.769999999999998
+      },
+      {
+        "seed": 43,
+        "baseline_accuracy": 0.7061,
+        "candidate_accuracy": 0.7831,
+        "gain_pp": 7.700000000000006
+      },
+      {
+        "seed": 44,
+        "baseline_accuracy": 0.7134,
+        "candidate_accuracy": 0.7797,
+        "gain_pp": 6.629999999999992
+      }
+    ],
+    "mean_gain_pp": 6.699999999999998,
+    "sd_gain_pp": 0.9669022701390296
+  },
+  "seed42_corrected_count": 1267,
+  "seed42_regressed_count": 690,
+  "prediction_sha256": {
+    "outputs/final_test_20261125/G000/seed42/predictions.npz": "3b9c2f99121a79d168d8fa16bdee868529ed20bc952ed1954136cbb2faf38805",
+    "outputs/final_test_20261125/G000/seed43/predictions.npz": "b7074b185007282984a39f5dd3dfd15316c33a8b9403606b45fb3b9e3fb70db7",
+    "outputs/final_test_20261125/G000/seed44/predictions.npz": "7a7f920e6b8e33c445b99b3f3a19a436cd27f63fa87d59b7eb1a707ecfe1f7ab",
+    "outputs/final_test_20261125/G100/seed42/predictions.npz": "9641e299fef507442e33dbe25a2fb081021eb99400237c91372ad1d2fc322c0e",
+    "outputs/final_test_20261125/G100/seed43/predictions.npz": "029426bfa5c37c6d4f9bf4edbf3c3edc2c7560e63bf7f307641d7e590ff32fce",
+    "outputs/final_test_20261125/G100/seed44/predictions.npz": "06fea0f4b320857fbc44e38bcea3becc49aa583a134f13cba885213e7b582d52"
+  },
+  "no_test_driven_selection": true
+}

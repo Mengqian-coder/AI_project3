@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "study_id": "cifar10_extension_schedules_augmentation_v1",
+  "status": "designed_before_extension_training",
+  "scope": "Exploratory extension after the original core test has been observed; performance study only; no early stopping.",
+  "dataset": {"name": "CIFAR-10", "split_seed": 42, "train_samples": 45000, "val_samples": 5000, "test_samples": 10000, "split_sha256": "874e5ec6821a118b3be1e0c6767c5ba0a0ff21573bd0e3afcd8eaf491a93a1eb", "test_policy": "No test access in training, stage selection or validation ranking; explicit final evaluation only."},
+  "seeds": [42, 43, 44],
+  "schedules": ["constant", "cosine", "plateau"],
+  "augmentations": ["base", "erasing", "mixup", "cutmix"],
+  "training": {"epochs": 80, "batch_size": 128, "lr": 0.001, "optimizer": "Adam", "dropout": 0.0, "weight_decay": 0.0, "early_stopping": false, "label_smoothing": 0.0, "checkpoint_rule": "max validation accuracy; earliest exact tie"},
+  "augmentation_parameters": {
+    "base": {"crop_size": 32, "padding": 4, "flip_probability": 0.5},
+    "erasing": {"p": 0.25, "scale": [0.02, 0.15], "ratio": [0.5, 2.0], "value": 0.0},
+    "mixup": {"p": 0.5, "alpha": 0.2},
+    "cutmix": {"p": 0.5, "alpha": 1.0}
+  },
+  "scheduler_parameters": {
+    "constant": {},
+    "cosine": {"T_max": 80, "eta_min": 0.00001},
+    "plateau": {"mode": "max", "factor": 0.5, "patience": 4, "threshold": 0.001, "threshold_mode": "abs", "cooldown": 2, "min_lr": 0.00001}
+  },
+  "selection": {"primary": "mean best validation accuracy over all three seeds", "tie_break": ["lower mean validation CE at same selected checkpoints", "predefined candidate order"], "schedule_order": ["constant", "cosine", "plateau"], "added_augmentation_order": ["erasing", "mixup", "cutmix"], "choose_best_added_even_if_below_base": true, "submission_seed": 42, "final_candidate_scope": "all completed configurations in this extension, including stage-2 candidates not retained for crossing"},
+  "stages": [
+    {"stage": 1, "question": "Does learning-rate policy improve performance under a common 80-epoch budget?", "design": "base augmentation x three schedules x three seeds", "new_runs": 9, "freeze_after": "selection_stage1.json"},
+    {"stage": 2, "question": "Which added augmentation performs best under the selected schedule?", "design": "base, erasing, mixup, cutmix x selected schedule x three seeds", "reuse": "three base runs from stage 1", "new_runs": 9, "freeze_after": "selection_stage2.json"},
+    {"stage": 3, "question": "Does the selected added augmentation depend on schedule?", "design": "base and best added augmentation x three schedules x three seeds", "reuse": "nine base runs and three selected augmentation runs", "new_runs": 6, "interpretation": "Conditional selected-subset comparison; not a full factorial study of all augmentation candidates."}
+  ],
+  "total_unique_training_runs": 24,
+  "comparability": {"fresh_initialization": true, "reuse_old_core_results": false, "same_environment_within_study": true, "same_initial_weights_within_seed": true, "independent_shuffle_and_augmentation_random_streams": true, "validation_and_clean_training": "deterministic ToTensor and Normalize RGB mean/std 0.5, plain unsmoothed CE", "cosine_prefix": "epochs 1-20/40/60 of T_max=80 are prefixes, not independent short-period cosine schedules"},
+  "reporting": {"primary": "best validation accuracy mean and sample SD across three fixed training seeds", "secondary": ["same-checkpoint plain validation CE", "last-epoch validation metrics", "best epoch", "clean training metrics at selected checkpoint", "20/40/60/80 prefix best metrics", "learning-rate trajectories", "paired validation differences and conditional schedule-by-augmentation interactions", "training and wall-clock time separately"], "no_guarantee_of_improvement": true},
+  "final_test": {"automatic": false, "freeze_before_reading_test": true, "model_set": "base/constant reference and final validation-selected extension candidate, three seeds each; deduplicate if identical", "metrics": ["accuracy mean and sample SD", "paired differences", "per-class metrics", "seed42 confusion and errors"], "historical_comparison": "Old core test results remain historical; no test-driven re-selection", "no_test_driven_retuning": true},
+  "failure_policy": "Never overwrite attempts. Compatible complete runs are reused. Failed/incomplete runs restart from initialization in a new attempt; no exact resume claim.",
+  "debug_policy": "Separate output root, two epochs and two train/validation batches, all metrics labeled debug; never eligible for formal selection or final test."
+}

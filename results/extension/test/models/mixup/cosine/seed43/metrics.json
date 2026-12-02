@@ -1,0 +1,124 @@
+{
+  "samples": 10000,
+  "correct": 8124,
+  "accuracy": 0.8124,
+  "macro_precision": 0.812050176427433,
+  "macro_recall": 0.8124,
+  "macro_f1": 0.811902716788526,
+  "weighted_f1": 0.811902716788526,
+  "per_class": [
+    {
+      "class_id": 0,
+      "class_name": "airplane",
+      "support": 1000,
+      "true_positive": 849,
+      "predicted_count": 1059,
+      "precision": 0.8016997167138811,
+      "recall": 0.849,
+      "class_accuracy": 0.849,
+      "f1": 0.8246721709567751
+    },
+    {
+      "class_id": 1,
+      "class_name": "automobile",
+      "support": 1000,
+      "true_positive": 901,
+      "predicted_count": 1008,
+      "precision": 0.8938492063492064,
+      "recall": 0.901,
+      "class_accuracy": 0.901,
+      "f1": 0.8974103585657371
+    },
+    {
+      "class_id": 2,
+      "class_name": "bird",
+      "support": 1000,
+      "true_positive": 721,
+      "predicted_count": 931,
+      "precision": 0.7744360902255639,
+      "recall": 0.721,
+      "class_accuracy": 0.721,
+      "f1": 0.7467633350595545
+    },
+    {
+      "class_id": 3,
+      "class_name": "cat",
+      "support": 1000,
+      "true_positive": 631,
+      "predicted_count": 953,
+      "precision": 0.6621196222455404,
+      "recall": 0.631,
+      "class_accuracy": 0.631,
+      "f1": 0.6461853558627753
+    },
+    {
+      "class_id": 4,
+      "class_name": "deer",
+      "support": 1000,
+      "true_positive": 790,
+      "predicted_count": 1017,
+      "precision": 0.7767944936086529,
+      "recall": 0.79,
+      "class_accuracy": 0.79,
+      "f1": 0.7833415964303423
+    },
+    {
+      "class_id": 5,
+      "class_name": "dog",
+      "support": 1000,
+      "true_positive": 746,
+      "predicted_count": 1023,
+      "precision": 0.729227761485826,
+      "recall": 0.746,
+      "class_accuracy": 0.746,
+      "f1": 0.7375185368264953
+    },
+    {
+      "class_id": 6,
+      "class_name": "frog",
+      "support": 1000,
+      "true_positive": 863,
+      "predicted_count": 1057,
+      "precision": 0.8164616840113529,
+      "recall": 0.863,
+      "class_accuracy": 0.863,
+      "f1": 0.8390860476421974
+    },
+    {
+      "class_id": 7,
+      "class_name": "horse",
+      "support": 1000,
+      "true_positive": 855,
+      "predicted_count": 978,
+      "precision": 0.8742331288343558,
+      "recall": 0.855,
+      "class_accuracy": 0.855,
+      "f1": 0.8645096056622851
+    },
+    {
+      "class_id": 8,
+      "class_name": "ship",
+      "support": 1000,
+      "true_positive": 873,
+      "predicted_count": 965,
+      "precision": 0.9046632124352332,
+      "recall": 0.873,
+      "class_accuracy": 0.873,
+      "f1": 0.8885496183206107
+    },
+    {
+      "class_id": 9,
+      "class_name": "truck",
+      "support": 1000,
+      "true_positive": 895,
+      "predicted_count": 1009,
+      "precision": 0.8870168483647175,
+      "recall": 0.895,
+      "class_accuracy": 0.895,
+      "f1": 0.8909905425584868
+    }
+  ],
+  "cross_entropy": 0.5606717391967774,
+  "inference_seconds": 3.07684309999604,
+  "parameters_unchanged": true
+}

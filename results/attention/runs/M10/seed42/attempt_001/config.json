@@ -1,0 +1,77 @@
+{
+  "group": "M10",
+  "training_seed": 42,
+  "seed": 42,
+  "split_seed": 42,
+  "split_sha256": "874e5ec6821a118b3be1e0c6767c5ba0a0ff21573bd0e3afcd8eaf491a93a1eb",
+  "epochs": 80,
+  "batch_size": 128,
+  "lr": 0.001,
+  "dropout": 0.0,
+  "weight_decay": 0.0,
+  "augmentation": "mixup",
+  "schedule": "cosine",
+  "early_stopping": false,
+  "debug_subset": false,
+  "max_train_batches": null,
+  "max_val_batches": null,
+  "parameters": 546194,
+  "attention_config": {
+    "channel": true,
+    "spatial": false,
+    "channels": 64,
+    "reduction": 8,
+    "spatial_kernel": 7,
+    "channel_mlp_bias": true,
+    "spatial_conv_bias": false,
+    "order": "channel_then_spatial",
+    "insertion": "features index4 ReLU output before index5 pool",
+    "feature_size": [
+      64,
+      16,
+      16
+    ]
+  },
+  "augmentation_config": {
+    "base": "RandomCrop(32,padding=4)+HorizontalFlip(p=0.5)",
+    "kind": "mixup",
+    "p": 0.5,
+    "alpha": 0.2
+  },
+  "scheduler_config": {
+    "kind": "cosine",
+    "T_max": 80,
+    "eta_min": 1e-05
+  },
+  "device": "cuda",
+  "requested_device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 4080 SUPER",
+  "torch_version": "2.12.1+cu130",
+  "torchvision_version": "0.27.1+cu130",
+  "num_workers": 2,
+  "cpu_threads": 4,
+  "source_sha256": "13a7ba573ab93aaef313fe643607a3283b378a4e1278c3c437bbf644969776fe",
+  "protocol_sha256": "d43ea253b117390dc22b303e263f1b1bf203e75329c80854513fade72d435e16",
+  "initial_weights_sha256": "2fb3299d4f541045398976e316a38fe7c03f16ea06c79940e6acb84d6f3a898f",
+  "shared_initial_weights_sha256": "0f75c9fa8860c1d933eec867f7214440e401e33f421ba4293a4c3110ccdee6eb",
+  "attention_initial_weights_sha256": "114ba1a2dd65b75b11d9b0ed932fb996a5c57d9f7ae31326455386fd803d759e",
+  "split_path": "/root/AI_project3_attention/experiments/cifar10_split_seed42.json",
+  "normalize_mean": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "normalize_std": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "data_dir": "/root/AI_project3_attention/data",
+  "output_dir": "/root/AI_project3_attention/outputs/attention/M10/seed42/attempt_001",
+  "train_samples": 45000,
+  "val_samples": 5000,
+  "checkpoint_rule": "max validation accuracy; earliest exact tie",
+  "train_accuracy_semantics": "lambda-weighted agreement on augmented/mixed training inputs; not clean accuracy",
+  "random_streams": "per-epoch independent image transform, loader order, mixing parameters and pairing",
+  "resume_supported": false
+}

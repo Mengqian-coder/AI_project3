@@ -1,0 +1,97 @@
+﻿augmentation,schedule,seed,observed_prefix_epochs,best_val_accuracy,best_epoch,val_ce_same_selected_epoch,last_val_accuracy,last_val_loss,budget_interpretation,debug_subset
+base,constant,42,20,0.7584,17,0.7077699798583984,0.756,0.7022296143531799,prefix of same predeclared full trajectory,False
+base,constant,42,40,0.7854,37,0.6302560839653015,0.7814,0.6201945346832275,prefix of same predeclared full trajectory,False
+base,constant,42,60,0.802,60,0.5865051973819733,0.802,0.5865051973819733,prefix of same predeclared full trajectory,False
+base,constant,42,80,0.8084,67,0.5862336763381958,0.8056,0.6061830063819885,prefix of same predeclared full trajectory,False
+base,constant,43,20,0.7646,18,0.6840422394752502,0.758,0.7009495498180389,prefix of same predeclared full trajectory,False
+base,constant,43,40,0.7856,38,0.6328249775886535,0.7794,0.6485740138053894,prefix of same predeclared full trajectory,False
+base,constant,43,60,0.8038,60,0.5936281710624695,0.8038,0.5936281710624695,prefix of same predeclared full trajectory,False
+base,constant,43,80,0.8098,75,0.5979768995285034,0.8062,0.6053902807235718,prefix of same predeclared full trajectory,False
+base,constant,44,20,0.7588,20,0.6802986598014832,0.7588,0.6802986598014832,prefix of same predeclared full trajectory,False
+base,constant,44,40,0.7864,40,0.625642355966568,0.7864,0.625642355966568,prefix of same predeclared full trajectory,False
+base,constant,44,60,0.8006,60,0.6130592015266418,0.8006,0.6130592015266418,prefix of same predeclared full trajectory,False
+base,constant,44,80,0.802,73,0.6122657792806625,0.7934,0.6228713018417359,prefix of same predeclared full trajectory,False
+base,cosine,42,20,0.755,18,0.6982842387676239,0.7532,0.7039381740093231,prefix of predeclared 80-epoch cosine trajectory; NOT independent short-cycle cosine,False
+base,cosine,42,40,0.789,40,0.6235233761310578,0.789,0.6235233761310578,prefix of predeclared 80-epoch cosine trajectory; NOT independent short-cycle cosine,False
+base,cosine,42,60,0.8006,60,0.5815811677455902,0.8006,0.5815811677455902,prefix of predeclared 80-epoch cosine trajectory; NOT independent short-cycle cosine,False
+base,cosine,42,80,0.806,79,0.5754967674255371,0.8056,0.5750127457618713,prefix of predeclared 80-epoch cosine trajectory; NOT independent short-cycle cosine,False
+base,cosine,43,20,0.7698,19,0.6875868284225464,0.7598,0.6998974140644073,prefix of predeclared 80-epoch cosine trajectory; NOT independent short-cycle cosine,False
+base,cosine,43,40,0.7888,37,0.6200492280960083,0.7866,0.6361316770076751,prefix of predeclared 80-epoch cosine trajectory; NOT independent short-cycle cosine,False
+base,cosine,43,60,0.8028,58,0.6016049282073974,0.8028,0.5981970836639404,prefix of predeclared 80-epoch cosine trajectory; NOT independent short-cycle cosine,False
+base,cosine,43,80,0.805,80,0.593019257736206,0.805,0.593019257736206,prefix of predeclared 80-epoch cosine trajectory; NOT independent short-cycle cosine,False
+base,cosine,44,20,0.758,17,0.6976893899440766,0.7556,0.6829596759796143,prefix of predeclared 80-epoch cosine trajectory; NOT independent short-cycle cosine,False
+base,cosine,44,40,0.7892,36,0.6169196398258209,0.7842,0.6258587695598602,prefix of predeclared 80-epoch cosine trajectory; NOT independent short-cycle cosine,False
+base,cosine,44,60,0.8016,58,0.6046974209308624,0.8012,0.5939278932094574,prefix of predeclared 80-epoch cosine trajectory; NOT independent short-cycle cosine,False
+base,cosine,44,80,0.8084,65,0.5894815594911575,0.8072,0.5867655115365982,prefix of predeclared 80-epoch cosine trajectory; NOT independent short-cycle cosine,False
+base,plateau,42,20,0.7584,17,0.7077699798583984,0.756,0.7022296143531799,prefix of same predeclared full trajectory,False
+base,plateau,42,40,0.7854,37,0.6302560839653015,0.7814,0.6201945346832275,prefix of same predeclared full trajectory,False
+base,plateau,42,60,0.8086,60,0.5731949676513672,0.8086,0.5731949676513672,prefix of same predeclared full trajectory,False
+base,plateau,42,80,0.8148,76,0.5725964064598084,0.8122,0.5690130279541016,prefix of same predeclared full trajectory,False
+base,plateau,43,20,0.7646,18,0.6840422394752502,0.758,0.7009495498180389,prefix of same predeclared full trajectory,False
+base,plateau,43,40,0.7954,37,0.6072036803245544,0.7894,0.6195952797412873,prefix of same predeclared full trajectory,False
+base,plateau,43,60,0.8076,58,0.5861711224555969,0.806,0.5797071969985962,prefix of same predeclared full trajectory,False
+base,plateau,43,80,0.808,64,0.5806239337921143,0.8052,0.5802964599609375,prefix of same predeclared full trajectory,False
+base,plateau,44,20,0.7588,20,0.6802986598014832,0.7588,0.6802986598014832,prefix of same predeclared full trajectory,False
+base,plateau,44,40,0.788,40,0.6150800951004028,0.788,0.6150800951004028,prefix of same predeclared full trajectory,False
+base,plateau,44,60,0.8048,60,0.5912424483299256,0.8048,0.5912424483299256,prefix of same predeclared full trajectory,False
+base,plateau,44,80,0.8116,77,0.580932263302803,0.8082,0.5869912994384766,prefix of same predeclared full trajectory,False
+cutmix,plateau,42,20,0.7428,19,0.7657461322784423,0.742,0.7663548820495606,prefix of same predeclared full trajectory,False
+cutmix,plateau,42,40,0.7762,37,0.687194702911377,0.7672,0.6808926313400269,prefix of same predeclared full trajectory,False
+cutmix,plateau,42,60,0.7918,60,0.618937612915039,0.7918,0.618937612915039,prefix of same predeclared full trajectory,False
+cutmix,plateau,42,80,0.7986,76,0.6047357263565063,0.7952,0.6101554190635681,prefix of same predeclared full trajectory,False
+cutmix,plateau,43,20,0.7544,18,0.7209229005813599,0.744,0.744678271484375,prefix of same predeclared full trajectory,False
+cutmix,plateau,43,40,0.7844,40,0.6280276245594024,0.7844,0.6280276245594024,prefix of same predeclared full trajectory,False
+cutmix,plateau,43,60,0.8012,53,0.6007286832809449,0.7996,0.5886172254562378,prefix of same predeclared full trajectory,False
+cutmix,plateau,43,80,0.805,73,0.5833626441001892,0.802,0.576457728099823,prefix of same predeclared full trajectory,False
+cutmix,plateau,44,20,0.752,20,0.7329208881378174,0.752,0.7329208881378174,prefix of same predeclared full trajectory,False
+cutmix,plateau,44,40,0.7818,38,0.6621468931674958,0.7778,0.6749640104293824,prefix of same predeclared full trajectory,False
+cutmix,plateau,44,60,0.801,59,0.6061037587642669,0.801,0.5993875838756562,prefix of same predeclared full trajectory,False
+cutmix,plateau,44,80,0.8088,79,0.5773038740158081,0.8068,0.5832818955898285,prefix of same predeclared full trajectory,False
+erasing,plateau,42,20,0.7498,20,0.7153221137046814,0.7498,0.7153221137046814,prefix of same predeclared full trajectory,False
+erasing,plateau,42,40,0.7848,38,0.6305499774932861,0.7828,0.6299996306419372,prefix of same predeclared full trajectory,False
+erasing,plateau,42,60,0.8008,57,0.5886199101448059,0.7954,0.5896010986328125,prefix of same predeclared full trajectory,False
+erasing,plateau,42,80,0.8016,72,0.5858979321479797,0.799,0.5859633008003234,prefix of same predeclared full trajectory,False
+erasing,plateau,43,20,0.7594,20,0.6928631931304932,0.7594,0.6928631931304932,prefix of same predeclared full trajectory,False
+erasing,plateau,43,40,0.7878,37,0.6161274959564209,0.7836,0.6312933735370636,prefix of same predeclared full trajectory,False
+erasing,plateau,43,60,0.8026,60,0.5816054663181305,0.8026,0.5816054663181305,prefix of same predeclared full trajectory,False
+erasing,plateau,43,80,0.8098,77,0.5714527145385743,0.8054,0.5731823559761048,prefix of same predeclared full trajectory,False
+erasing,plateau,44,20,0.7524,20,0.7083559699058533,0.7524,0.7083559699058533,prefix of same predeclared full trajectory,False
+erasing,plateau,44,40,0.787,34,0.6203829195976257,0.7832,0.6205260541915893,prefix of same predeclared full trajectory,False
+erasing,plateau,44,60,0.8004,53,0.5915412673473358,0.8002,0.5920590753078461,prefix of same predeclared full trajectory,False
+erasing,plateau,44,80,0.8024,75,0.5902826791286468,0.801,0.5890099282264709,prefix of same predeclared full trajectory,False
+mixup,constant,42,20,0.759,20,0.7110948127746582,0.759,0.7110948127746582,prefix of same predeclared full trajectory,False
+mixup,constant,42,40,0.79,40,0.6236919070243836,0.79,0.6236919070243836,prefix of same predeclared full trajectory,False
+mixup,constant,42,60,0.8076,56,0.6086430590629578,0.8046,0.5995531549453735,prefix of same predeclared full trajectory,False
+mixup,constant,42,80,0.8112,80,0.5842470132827758,0.8112,0.5842470132827758,prefix of same predeclared full trajectory,False
+mixup,constant,43,20,0.7634,19,0.7053524034976959,0.7614,0.7098252895832062,prefix of same predeclared full trajectory,False
+mixup,constant,43,40,0.793,40,0.6230293174743652,0.793,0.6230293174743652,prefix of same predeclared full trajectory,False
+mixup,constant,43,60,0.8002,58,0.5980615070343017,0.798,0.6074913036346435,prefix of same predeclared full trajectory,False
+mixup,constant,43,80,0.8088,79,0.5835251690864564,0.8036,0.5898601303100586,prefix of same predeclared full trajectory,False
+mixup,constant,44,20,0.7554,19,0.7119899344444275,0.7484,0.7062254091262817,prefix of same predeclared full trajectory,False
+mixup,constant,44,40,0.7886,40,0.610574954867363,0.7886,0.610574954867363,prefix of same predeclared full trajectory,False
+mixup,constant,44,60,0.8048,60,0.587117365694046,0.8048,0.587117365694046,prefix of same predeclared full trajectory,False
+mixup,constant,44,80,0.8056,79,0.5754131704330444,0.8002,0.5744971900939941,prefix of same predeclared full trajectory,False
+mixup,cosine,42,20,0.7642,20,0.7112760423660278,0.7642,0.7112760423660278,prefix of predeclared 80-epoch cosine trajectory; NOT independent short-cycle cosine,False
+mixup,cosine,42,40,0.7962,38,0.6147011110305786,0.7946,0.6145590662479401,prefix of predeclared 80-epoch cosine trajectory; NOT independent short-cycle cosine,False
+mixup,cosine,42,60,0.81,59,0.5840226052761078,0.8068,0.5826932005882263,prefix of predeclared 80-epoch cosine trajectory; NOT independent short-cycle cosine,False
+mixup,cosine,42,80,0.8142,79,0.5739891554832458,0.8142,0.5738716920852661,prefix of predeclared 80-epoch cosine trajectory; NOT independent short-cycle cosine,False
+mixup,cosine,43,20,0.7644,18,0.6884118056774139,0.7632,0.709027389717102,prefix of predeclared 80-epoch cosine trajectory; NOT independent short-cycle cosine,False
+mixup,cosine,43,40,0.7962,38,0.6145307650566101,0.7954,0.6108791507720948,prefix of predeclared 80-epoch cosine trajectory; NOT independent short-cycle cosine,False
+mixup,cosine,43,60,0.8104,58,0.5716274249076844,0.808,0.5715214461326599,prefix of predeclared 80-epoch cosine trajectory; NOT independent short-cycle cosine,False
+mixup,cosine,43,80,0.8132,72,0.5579750352859497,0.81,0.5593958151817322,prefix of predeclared 80-epoch cosine trajectory; NOT independent short-cycle cosine,False
+mixup,cosine,44,20,0.7574,19,0.7086163704872132,0.7526,0.7107686399459839,prefix of predeclared 80-epoch cosine trajectory; NOT independent short-cycle cosine,False
+mixup,cosine,44,40,0.785,39,0.6264472971916198,0.7842,0.6180894113063812,prefix of predeclared 80-epoch cosine trajectory; NOT independent short-cycle cosine,False
+mixup,cosine,44,60,0.8038,60,0.5858281235218048,0.8038,0.5858281235218048,prefix of predeclared 80-epoch cosine trajectory; NOT independent short-cycle cosine,False
+mixup,cosine,44,80,0.8074,80,0.571993304681778,0.8074,0.571993304681778,prefix of predeclared 80-epoch cosine trajectory; NOT independent short-cycle cosine,False
+mixup,plateau,42,20,0.759,20,0.7110948127746582,0.759,0.7110948127746582,prefix of same predeclared full trajectory,False
+mixup,plateau,42,40,0.7954,40,0.6085289453506469,0.7954,0.6085289453506469,prefix of same predeclared full trajectory,False
+mixup,plateau,42,60,0.8078,56,0.5832665896415711,0.8048,0.5806940693855286,prefix of same predeclared full trajectory,False
+mixup,plateau,42,80,0.8082,69,0.5727063688278198,0.8044,0.5728400877952575,prefix of same predeclared full trajectory,False
+mixup,plateau,43,20,0.7634,19,0.7053524034976959,0.7614,0.7098252895832062,prefix of same predeclared full trajectory,False
+mixup,plateau,43,40,0.794,40,0.6062672773838044,0.794,0.6062672773838044,prefix of same predeclared full trajectory,False
+mixup,plateau,43,60,0.8038,59,0.5758164178848266,0.802,0.5748659348487855,prefix of same predeclared full trajectory,False
+mixup,plateau,43,80,0.8092,72,0.567323719215393,0.8066,0.5681711284637451,prefix of same predeclared full trajectory,False
+mixup,plateau,44,20,0.7554,19,0.7119899344444275,0.7484,0.7062254091262817,prefix of same predeclared full trajectory,False
+mixup,plateau,44,40,0.7966,40,0.5975636568069458,0.7966,0.5975636568069458,prefix of same predeclared full trajectory,False
+mixup,plateau,44,60,0.8096,57,0.5662482437133789,0.8032,0.5703296623229981,prefix of same predeclared full trajectory,False
+mixup,plateau,44,80,0.8142,75,0.5569209844112396,0.8126,0.554646222448349,prefix of same predeclared full trajectory,False

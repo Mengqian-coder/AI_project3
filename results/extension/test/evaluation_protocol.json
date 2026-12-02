@@ -1,0 +1,156 @@
+{
+  "model_set": {
+    "schema_version": 1,
+    "debug_subset": false,
+    "study_source_sha256": "80a6358f6dc8adcb32dcbc01769aa0ab8992fa5aa30578240578a240446f3b97",
+    "protocol_sha256": "a80ded161d61790186e508128b00e8441a4ade143ccb17381bab9e4a469da440",
+    "environment_sha256": "e2ff7d4ea0fceb3e0b7e6c98109189ccb4e5f4082199f7bbf1d6e0146d2e6a07",
+    "selection_stage1_sha256": "4b48c1a78e596d57f1fb060214265a74b429ffa56546c58c4e087e3cf57e9923",
+    "selection_stage2_sha256": "def2866bdc84a269ac7463f96471f67816cff8806f21c11cf260962eafb9323e",
+    "reference": {
+      "augmentation": "base",
+      "schedule": "constant"
+    },
+    "candidate": {
+      "augmentation": "mixup",
+      "schedule": "cosine"
+    },
+    "models": [
+      {
+        "roles": [
+          "reference"
+        ],
+        "augmentation": "base",
+        "schedule": "constant",
+        "training_seed": 42,
+        "checkpoint": "base/constant/seed42/attempt_001/best_model.pt",
+        "checkpoint_sha256": "ece549cc418f6ec3acbf05a02de6db007f739841e7840d4b18828a485b2aa610",
+        "best_epoch": 67,
+        "validation_accuracy": 0.8084,
+        "validation_loss": 0.5862336763381958,
+        "config_sha256": "822ed3dc43cf9a605c916898bbcb5a291230053094b8785293d895ecce9cd2e0"
+      },
+      {
+        "roles": [
+          "reference"
+        ],
+        "augmentation": "base",
+        "schedule": "constant",
+        "training_seed": 43,
+        "checkpoint": "base/constant/seed43/attempt_001/best_model.pt",
+        "checkpoint_sha256": "db7383ddc9b8d8af9c60994dd3e357edf53b6046fb2420a61190853cbd8b59fb",
+        "best_epoch": 75,
+        "validation_accuracy": 0.8098,
+        "validation_loss": 0.5979768995285034,
+        "config_sha256": "3a36f24e7a11815b22bb58788a0443a0429b2a10d965576100d58032902966ef"
+      },
+      {
+        "roles": [
+          "reference"
+        ],
+        "augmentation": "base",
+        "schedule": "constant",
+        "training_seed": 44,
+        "checkpoint": "base/constant/seed44/attempt_001/best_model.pt",
+        "checkpoint_sha256": "ae9a607dd0294c42a757c6d1e183d54db4ad2dc037311a39edddb910991c4261",
+        "best_epoch": 73,
+        "validation_accuracy": 0.802,
+        "validation_loss": 0.6122657792806625,
+        "config_sha256": "cc0264ae86cf2472a7f6ca9c562126a8dbb1a263c06169577aa736dd6576cd31"
+      },
+      {
+        "roles": [
+          "candidate"
+        ],
+        "augmentation": "mixup",
+        "schedule": "cosine",
+        "training_seed": 42,
+        "checkpoint": "mixup/cosine/seed42/attempt_001/best_model.pt",
+        "checkpoint_sha256": "aaed9cab11fba03f52d3ec0be1cefc987db1eae708021c921e610da10c0fa193",
+        "best_epoch": 79,
+        "validation_accuracy": 0.8142,
+        "validation_loss": 0.5739891554832458,
+        "config_sha256": "4e7e62c15a235fec2e7cbc037f8a1cf003ac57481d1099abc0f0be0943fd6c7b"
+      },
+      {
+        "roles": [
+          "candidate"
+        ],
+        "augmentation": "mixup",
+        "schedule": "cosine",
+        "training_seed": 43,
+        "checkpoint": "mixup/cosine/seed43/attempt_001/best_model.pt",
+        "checkpoint_sha256": "c2a1165c99e02c10f54d4342d7d84ac44d001f9daf4c203e3e12873275ba457e",
+        "best_epoch": 72,
+        "validation_accuracy": 0.8132,
+        "validation_loss": 0.5579750352859497,
+        "config_sha256": "80d4d29d23f4977865980b2c209ffe87ea7fa6192ed53f98d2f411e8defa6813"
+      },
+      {
+        "roles": [
+          "candidate"
+        ],
+        "augmentation": "mixup",
+        "schedule": "cosine",
+        "training_seed": 44,
+        "checkpoint": "mixup/cosine/seed44/attempt_001/best_model.pt",
+        "checkpoint_sha256": "e26f813179955db8092ae7abc2716a109ef2c7d3d28d4adf38f3aae8a3736954",
+        "best_epoch": 80,
+        "validation_accuracy": 0.8074,
+        "validation_loss": 0.571993304681778,
+        "config_sha256": "a95bb345c3ffc0dbcaf7ce7f7d2abb0f8d27964f29e99b46f476d46766b0fb66"
+      }
+    ],
+    "submission_seed": 42,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "test_samples_per_model": 10000,
+    "selection_rule": {
+      "primary": "mean best validation accuracy over all three seeds",
+      "tie_break": [
+        "lower mean validation CE at same selected checkpoints",
+        "predefined candidate order"
+      ],
+      "schedule_order": [
+        "constant",
+        "cosine",
+        "plateau"
+      ],
+      "added_augmentation_order": [
+        "erasing",
+        "mixup",
+        "cutmix"
+      ],
+      "choose_best_added_even_if_below_base": true,
+      "submission_seed": 42,
+      "final_candidate_scope": "all completed configurations in this extension, including stage-2 candidates not retained for crossing"
+    },
+    "exploratory_after_original_core_test": true,
+    "no_test_driven_retuning": true,
+    "test_set_evaluated": false,
+    "report_metrics": [
+      "accuracy mean and sample SD",
+      "paired differences",
+      "per-class metrics",
+      "seed42 confusion and errors"
+    ],
+    "model_set_sha256": "3f2f2e6d7dd8f789fc84d8dab8e6fac932e487fa2e1cc482c5e2bb2f58aff508",
+    "frozen_at_utc": "2026-11-26T01:19:50.701409+00:00"
+  },
+  "model_set_file_sha256": "40b0a3450a84881e05d0710f7b76ea5ab19df23aef3b21c8490d6227ccf914d3",
+  "test_file_sha256": {
+    "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831",
+    "batches.meta": "f962466ef690d46b226450fb9aadc74ba4bc64a76aa526b5827fe4bc5c7125cb"
+  },
+  "device": "cpu",
+  "torch_version": "2.15.0+cpu",
+  "torchvision_version": "0.29.2+cpu",
+  "batch_size": 256,
+  "cpu_threads": 4,
+  "script_sha256": "7d34e177704572c0847062e5d8f48c34e9a450874968fd63261f0e5b3ba1c93e",
+  "preprocessing": "ToTensor then Normalize RGB mean/std 0.5; no augmentation",
+  "error_rule": "seed42 first16 errors by official index and highest16 softmax confidence, ties by index"
+}

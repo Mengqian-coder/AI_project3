@@ -1,0 +1,19 @@
+# 只提交源码、报告、正式汇总和一个预定模型
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+.vscode/
+.idea/
+**/data/
+**/outputs/
+/evaluation_output/
+*.log
+*.tmp
+~$*
+*.zip
+*.tar.gz
+*.pt
+*.pth
+!/model/best_model.pt

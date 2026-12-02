@@ -1,0 +1,63 @@
+{
+  "augmentation": "base",
+  "schedule": "cosine",
+  "training_seed": 44,
+  "seed": 44,
+  "split_seed": 42,
+  "epochs": 80,
+  "batch_size": 128,
+  "lr": 0.001,
+  "dropout": 0.0,
+  "weight_decay": 0.0,
+  "debug_subset": false,
+  "max_train_batches": null,
+  "max_val_batches": null,
+  "split_sha256": "874e5ec6821a118b3be1e0c6767c5ba0a0ff21573bd0e3afcd8eaf491a93a1eb",
+  "augmentation_config": {
+    "kind": "base",
+    "base": {
+      "crop_size": 32,
+      "padding": 4,
+      "flip_probability": 0.5
+    },
+    "crop_size": 32,
+    "padding": 4,
+    "flip_probability": 0.5
+  },
+  "scheduler_config": {
+    "kind": "cosine",
+    "T_max": 80,
+    "eta_min": 1e-05
+  },
+  "device": "cuda",
+  "requested_device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 4090",
+  "torch_version": "2.12.1+cu130",
+  "torchvision_version": "0.27.1+cu130",
+  "num_workers": 2,
+  "cpu_threads": 4,
+  "source_sha256": "80a6358f6dc8adcb32dcbc01769aa0ab8992fa5aa30578240578a240446f3b97",
+  "protocol_sha256": "a80ded161d61790186e508128b00e8441a4ade143ccb17381bab9e4a469da440",
+  "initial_weights_sha256": "04fdd21d6ed6ab6311f4e17e6a23e2425bbdbd4c81969f1c703d5282c1d56a3b",
+  "split_path": "/root/AI_project3_extension/experiments/cifar10_split_seed42.json",
+  "normalize_mean": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "normalize_std": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "data_dir": "/root/AI_project3_extension/data",
+  "output_dir": "/root/AI_project3_extension/outputs/extension/base/cosine/seed44/attempt_001",
+  "parameters": 545098,
+  "train_samples": 45000,
+  "val_samples": 5000,
+  "checkpoint_rule": "max validation accuracy; earliest exact tie",
+  "train_accuracy_semantics": "lambda-weighted agreement on augmented/mixed training inputs; not clean accuracy",
+  "random_streams": "per-epoch independent image transform, loader order, mixing parameters and pairing",
+  "early_stopping": false,
+  "resume_supported": false
+}

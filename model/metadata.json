@@ -1,0 +1,18 @@
+{
+  "status": "validation_selected_and_tested",
+  "augmentation": "mixup",
+  "schedule": "cosine",
+  "training_budget": 80,
+  "submission_seed": 42,
+  "checkpoint": "model/best_model.pt",
+  "checkpoint_sha256": "aaed9cab11fba03f52d3ec0be1cefc987db1eae708021c921e610da10c0fa193",
+  "best_epoch": 79,
+  "validation_accuracy": 0.8142,
+  "test_accuracy": 0.8005,
+  "group_validation_accuracy_mean": 0.8116,
+  "group_test_accuracy_mean": 0.8059666666666667,
+  "test_set_evaluated": true,
+  "model_set_sha256": "3f2f2e6d7dd8f789fc84d8dab8e6fac932e487fa2e1cc482c5e2bb2f58aff508",
+  "exploratory_after_original_core_test": true,
+  "archived_original_checkpoint": "imports/cloud_extension_20261126_13d567f7/extension/mixup/cosine/seed42/attempt_001/best_model.pt"
+}

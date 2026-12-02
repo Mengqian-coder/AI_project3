@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "study_id": "cifar10_cbam_ablation_v1",
+  "status": "designed_before_attention_training",
+  "scope": "Exploratory attention ablation motivated by previously observed test errors; no test-based selection.",
+  "dataset": {"name": "CIFAR-10", "train_samples": 45000, "val_samples": 5000, "test_samples": 10000, "split_seed": 42, "split_sha256": "874e5ec6821a118b3be1e0c6767c5ba0a0ff21573bd0e3afcd8eaf491a93a1eb", "test_policy": "No test dataset construction in training, queue, summary or freeze; explicit final evaluation only."},
+  "groups": ["M00", "M10", "M01", "M11"],
+  "seeds": [42, 43, 44],
+  "parameters": {"M00": 545098, "M10": 546194, "M01": 545196, "M11": 546292},
+  "total_unique_training_runs": 12,
+  "training": {"epochs": 80, "batch_size": 128, "lr": 0.001, "optimizer": "Adam", "dropout": 0.0, "weight_decay": 0.0, "early_stopping": false, "augmentation": "mixup", "mixup_p": 0.5, "mixup_alpha": 0.2, "schedule": "cosine", "eta_min": 0.00001, "label_smoothing": 0.0, "checkpoint_rule": "max validation accuracy; earliest exact tie"},
+  "attention": {"channels": 64, "reduction": 8, "spatial_kernel": 7, "channel_mlp_bias": true, "spatial_conv_bias": false, "order": "channel_then_spatial", "insertion": "features index4 ReLU output before index5 pool", "feature_size": [64,16,16]},
+  "initialization": {"shared_backbone_and_classifier_identical_within_seed": true, "independent_channel_and_spatial_initialization_streams": true, "shared_parameter_sha256_recorded": true, "module_parameter_sha256_recorded": true, "sigmoid_zero_is_not_identity": true},
+  "selection": {"primary": "mean best validation accuracy over all three seeds", "tie_break": ["lower mean plain validation CE at selected checkpoints", "fewer parameters", "predefined group order"], "submission_seed": 42, "secondary_cat_dog_metrics_do_not_change_checkpoint_or_group_selection": true},
+  "reporting": {"primary": "overall validation accuracy", "secondary": ["plain CE", "cat recall and F1", "dog recall and F1", "mean cat/dog recall and F1", "cat-dog mutual confusion rate with all ten output classes retained", "full confusion matrix", "parameters and runtime", "20/40/60/80 prefixes of the declared cosine80 trajectory"], "interaction": "M11-M10-M01+M00 per paired seed; rate-reduction direction explicitly labeled", "limits": ["three seeds on one fixed split do not establish statistical significance", "no parameter-matched nonattention capacity control in this first study", "attention maps do not prove causal explanations", "no guarantee of accuracy or cat/dog improvements"]},
+  "final_test": {"automatic": false, "model_set": "M00 and validation-selected group, seeds42/43/44, deduplicated if identical", "freeze_before_reading_test": true, "no_test_driven_retuning": true, "interpretation": "additional exploratory evaluation on the previously observed public test set"},
+  "failure_policy": "Never overwrite attempts. Skip only compatible completed records; failed or incomplete tasks restart fresh in a new attempt. Exact epoch resumption is not supported.",
+  "debug_policy": "Separate root; two epochs, batch16 and two batches per train/val; no formal ranking or test freeze."
+}

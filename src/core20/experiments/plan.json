@@ -1,0 +1,461 @@
+{
+  "protocol_version": "1.0",
+  "status": "materials_ready_not_formally_trained",
+  "implementation_ready": true,
+  "research_questions": [
+    "Measure individual and combined effects of augmentation, dropout, and weight decay.",
+    "Estimate interactions on the validation accuracy percentage-point scale.",
+    "Describe variation across training seeds on one fixed data split."
+  ],
+  "dataset": {
+    "name": "CIFAR-10",
+    "train_samples": 45000,
+    "validation_samples": 5000,
+    "test_samples": 10000,
+    "split_seed": 42,
+    "save_split_indices_and_hash": true,
+    "augmentation_on_training_only": true,
+    "validation_transform": "ToTensor -> Normalize(mean=0.5, std=0.5) per RGB channel",
+    "test_policy": "No test-set evaluation until configurations and reporting rules are frozen.",
+    "split_sha256": "874e5ec6821a118b3be1e0c6767c5ba0a0ff21573bd0e3afcd8eaf491a93a1eb"
+  },
+  "training": {
+    "model": "SimpleCNN",
+    "hidden_features": 128,
+    "epochs": 20,
+    "batch_size": 128,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "loss": "CrossEntropyLoss without label smoothing",
+    "scheduler": null,
+    "early_stopping": false,
+    "num_workers": 2,
+    "device": "cuda",
+    "fresh_model_and_optimizer_each_run": true,
+    "checkpoint_rule": "Highest validation accuracy; keep earliest epoch on exact ties."
+  },
+  "factors": {
+    "A": {
+      "name": "augmentation_recipe",
+      "off": "ToTensor -> Normalize",
+      "on": "RandomCrop(32, padding=4) -> RandomHorizontalFlip(p=0.5) -> ToTensor -> Normalize",
+      "scope": "The crop-plus-flip recipe is one factor; it does not separate crop from flip effects."
+    },
+    "D": {
+      "name": "dropout",
+      "off": 0.0,
+      "on": 0.3,
+      "position": "After hidden fully connected ReLU, before final Linear."
+    },
+    "W": {
+      "name": "adam_weight_decay",
+      "off": 0.0,
+      "on": 0.0001,
+      "scope": "Keep the optimizer as Adam in both conditions."
+    }
+  },
+  "groups": [
+    {
+      "id": "G000",
+      "A": 0,
+      "D": 0,
+      "W": 0
+    },
+    {
+      "id": "G100",
+      "A": 1,
+      "D": 0,
+      "W": 0
+    },
+    {
+      "id": "G010",
+      "A": 0,
+      "D": 1,
+      "W": 0
+    },
+    {
+      "id": "G001",
+      "A": 0,
+      "D": 0,
+      "W": 1
+    },
+    {
+      "id": "G110",
+      "A": 1,
+      "D": 1,
+      "W": 0
+    },
+    {
+      "id": "G101",
+      "A": 1,
+      "D": 0,
+      "W": 1
+    },
+    {
+      "id": "G011",
+      "A": 0,
+      "D": 1,
+      "W": 1
+    },
+    {
+      "id": "G111",
+      "A": 1,
+      "D": 1,
+      "W": 1
+    }
+  ],
+  "execution": {
+    "training_seeds": [
+      42,
+      43,
+      44
+    ],
+    "core_run_count": 24,
+    "first_block": "Run all eight configurations with training seed 42; do not drop weak single-factor groups.",
+    "second_block": "Repeat the same full matrix with training seeds 43 and 44.",
+    "order": "Shuffle all eight groups within each seed block with a separate scheduling RNG.",
+    "scheduling_seed": 20261124,
+    "single_gpu_sequential_queue": true,
+    "output_directory_template": "outputs/core/{group}/seed{training_seed}",
+    "rerun_baseline_under_common_implementation": true,
+    "failed_run_policy": "Record failure, then rerun from initialization in a new directory; do not claim exact resumption.",
+    "attempt_directory_template": "outputs/core/{group}/seed{training_seed}/attempt_{attempt:03d}"
+  },
+  "metrics": {
+    "primary": "Best validation accuracy from the selected checkpoint.",
+    "secondary": [
+      "Unsmoothed validation cross entropy at that same checkpoint.",
+      "Best epoch.",
+      "Clean training accuracy and cross entropy, using selected checkpoint in eval mode and fixed transforms.",
+      "Parameter count.",
+      "Training/validation time and end-to-end wall time, labeled separately."
+    ],
+    "group_summary": "Mean and sample standard deviation across three training seeds.",
+    "paired_comparison": "Compare matching training seeds on the same saved split.",
+    "interaction_units": "percentage points",
+    "interaction_AD_W0": "V110 - V100 - V010 + V000",
+    "interaction_AD_W1": "V111 - V101 - V011 + V001",
+    "other_interactions": "Apply the same difference-in-differences rule to A-W and D-W; state the third factor's setting.",
+    "interpretation_limit": "Descriptive evidence for these hyperparameters, budget and fixed split; three seeds do not establish statistical significance."
+  },
+  "evidence_per_run": [
+    "config.json including separate split and training seeds",
+    "saved split hash",
+    "source-code snapshot or version identifier",
+    "history.csv",
+    "training_curves.png",
+    "best_model.pt",
+    "complete terminal log",
+    "selected-checkpoint evaluation summary"
+  ],
+  "acceptance_checks": [
+    "All 24 runs use identical training and validation indices.",
+    "No random transform is applied to validation or test images.",
+    "No debug batch limit is active in formal runs.",
+    "Every epoch processes 45000 training and 5000 validation samples.",
+    "Saved checkpoint metadata matches the history-based selection rule.",
+    "Model parameters change in training and remain unchanged in validation."
+  ],
+  "optional_extension": {
+    "background": "Freeze one core configuration using mean validation performance before extension.",
+    "independent_variants": [
+      "Background plus classifier hidden width 64.",
+      "Background plus BatchNorm after each convolution and before ReLU.",
+      "Background plus StepLR(step_size=10, gamma=0.1); step once after each completed epoch."
+    ],
+    "runs_if_all_three_variants_use_three_seeds": 9,
+    "core_plus_extensions_run_count": 33,
+    "scope": "These measure incremental effects on one chosen background, not every possible interaction."
+  },
+  "final_test_protocol": {
+    "freeze_before_testing": [
+      "Final architecture and hyperparameters",
+      "Checkpoint rule and training budget",
+      "Three predetermined training seeds",
+      "Model set and reporting metrics"
+    ],
+    "model_set": "Core baseline and final selected configuration; three checkpoints each, unless they are the same configuration.",
+    "report": [
+      "Test accuracy mean and sample standard deviation across the predetermined seeds",
+      "Overall and per-class metrics",
+      "Confusion matrix and misclassified examples for the predetermined seed-42 model"
+    ],
+    "single_submission_model": "Use the final configuration's seed-42 checkpoint; never choose a seed by test accuracy.",
+    "no_test_driven_retuning": true
+  },
+  "implementation_gaps": [],
+  "scheduled_runs": [
+    {
+      "order": 1,
+      "group": "G111",
+      "split_seed": 42,
+      "training_seed": 42,
+      "augment": true,
+      "dropout": 0.3,
+      "weight_decay": 0.0001,
+      "output_dir": "outputs/core/G111/seed42",
+      "status": "planned"
+    },
+    {
+      "order": 2,
+      "group": "G011",
+      "split_seed": 42,
+      "training_seed": 42,
+      "augment": false,
+      "dropout": 0.3,
+      "weight_decay": 0.0001,
+      "output_dir": "outputs/core/G011/seed42",
+      "status": "planned"
+    },
+    {
+      "order": 3,
+      "group": "G101",
+      "split_seed": 42,
+      "training_seed": 42,
+      "augment": true,
+      "dropout": 0.0,
+      "weight_decay": 0.0001,
+      "output_dir": "outputs/core/G101/seed42",
+      "status": "planned"
+    },
+    {
+      "order": 4,
+      "group": "G100",
+      "split_seed": 42,
+      "training_seed": 42,
+      "augment": true,
+      "dropout": 0.0,
+      "weight_decay": 0.0,
+      "output_dir": "outputs/core/G100/seed42",
+      "status": "planned"
+    },
+    {
+      "order": 5,
+      "group": "G001",
+      "split_seed": 42,
+      "training_seed": 42,
+      "augment": false,
+      "dropout": 0.0,
+      "weight_decay": 0.0001,
+      "output_dir": "outputs/core/G001/seed42",
+      "status": "planned"
+    },
+    {
+      "order": 6,
+      "group": "G010",
+      "split_seed": 42,
+      "training_seed": 42,
+      "augment": false,
+      "dropout": 0.3,
+      "weight_decay": 0.0,
+      "output_dir": "outputs/core/G010/seed42",
+      "status": "planned"
+    },
+    {
+      "order": 7,
+      "group": "G110",
+      "split_seed": 42,
+      "training_seed": 42,
+      "augment": true,
+      "dropout": 0.3,
+      "weight_decay": 0.0,
+      "output_dir": "outputs/core/G110/seed42",
+      "status": "planned"
+    },
+    {
+      "order": 8,
+      "group": "G000",
+      "split_seed": 42,
+      "training_seed": 42,
+      "augment": false,
+      "dropout": 0.0,
+      "weight_decay": 0.0,
+      "output_dir": "outputs/core/G000/seed42",
+      "status": "planned"
+    },
+    {
+      "order": 9,
+      "group": "G110",
+      "split_seed": 42,
+      "training_seed": 43,
+      "augment": true,
+      "dropout": 0.3,
+      "weight_decay": 0.0,
+      "output_dir": "outputs/core/G110/seed43",
+      "status": "planned"
+    },
+    {
+      "order": 10,
+      "group": "G001",
+      "split_seed": 42,
+      "training_seed": 43,
+      "augment": false,
+      "dropout": 0.0,
+      "weight_decay": 0.0001,
+      "output_dir": "outputs/core/G001/seed43",
+      "status": "planned"
+    },
+    {
+      "order": 11,
+      "group": "G100",
+      "split_seed": 42,
+      "training_seed": 43,
+      "augment": true,
+      "dropout": 0.0,
+      "weight_decay": 0.0,
+      "output_dir": "outputs/core/G100/seed43",
+      "status": "planned"
+    },
+    {
+      "order": 12,
+      "group": "G111",
+      "split_seed": 42,
+      "training_seed": 43,
+      "augment": true,
+      "dropout": 0.3,
+      "weight_decay": 0.0001,
+      "output_dir": "outputs/core/G111/seed43",
+      "status": "planned"
+    },
+    {
+      "order": 13,
+      "group": "G000",
+      "split_seed": 42,
+      "training_seed": 43,
+      "augment": false,
+      "dropout": 0.0,
+      "weight_decay": 0.0,
+      "output_dir": "outputs/core/G000/seed43",
+      "status": "planned"
+    },
+    {
+      "order": 14,
+      "group": "G101",
+      "split_seed": 42,
+      "training_seed": 43,
+      "augment": true,
+      "dropout": 0.0,
+      "weight_decay": 0.0001,
+      "output_dir": "outputs/core/G101/seed43",
+      "status": "planned"
+    },
+    {
+      "order": 15,
+      "group": "G011",
+      "split_seed": 42,
+      "training_seed": 43,
+      "augment": false,
+      "dropout": 0.3,
+      "weight_decay": 0.0001,
+      "output_dir": "outputs/core/G011/seed43",
+      "status": "planned"
+    },
+    {
+      "order": 16,
+      "group": "G010",
+      "split_seed": 42,
+      "training_seed": 43,
+      "augment": false,
+      "dropout": 0.3,
+      "weight_decay": 0.0,
+      "output_dir": "outputs/core/G010/seed43",
+      "status": "planned"
+    },
+    {
+      "order": 17,
+      "group": "G010",
+      "split_seed": 42,
+      "training_seed": 44,
+      "augment": false,
+      "dropout": 0.3,
+      "weight_decay": 0.0,
+      "output_dir": "outputs/core/G010/seed44",
+      "status": "planned"
+    },
+    {
+      "order": 18,
+      "group": "G111",
+      "split_seed": 42,
+      "training_seed": 44,
+      "augment": true,
+      "dropout": 0.3,
+      "weight_decay": 0.0001,
+      "output_dir": "outputs/core/G111/seed44",
+      "status": "planned"
+    },
+    {
+      "order": 19,
+      "group": "G101",
+      "split_seed": 42,
+      "training_seed": 44,
+      "augment": true,
+      "dropout": 0.0,
+      "weight_decay": 0.0001,
+      "output_dir": "outputs/core/G101/seed44",
+      "status": "planned"
+    },
+    {
+      "order": 20,
+      "group": "G110",
+      "split_seed": 42,
+      "training_seed": 44,
+      "augment": true,
+      "dropout": 0.3,
+      "weight_decay": 0.0,
+      "output_dir": "outputs/core/G110/seed44",
+      "status": "planned"
+    },
+    {
+      "order": 21,
+      "group": "G001",
+      "split_seed": 42,
+      "training_seed": 44,
+      "augment": false,
+      "dropout": 0.0,
+      "weight_decay": 0.0001,
+      "output_dir": "outputs/core/G001/seed44",
+      "status": "planned"
+    },
+    {
+      "order": 22,
+      "group": "G100",
+      "split_seed": 42,
+      "training_seed": 44,
+      "augment": true,
+      "dropout": 0.0,
+      "weight_decay": 0.0,
+      "output_dir": "outputs/core/G100/seed44",
+      "status": "planned"
+    },
+    {
+      "order": 23,
+      "group": "G011",
+      "split_seed": 42,
+      "training_seed": 44,
+      "augment": false,
+      "dropout": 0.3,
+      "weight_decay": 0.0001,
+      "output_dir": "outputs/core/G011/seed44",
+      "status": "planned"
+    },
+    {
+      "order": 24,
+      "group": "G000",
+      "split_seed": 42,
+      "training_seed": 44,
+      "augment": false,
+      "dropout": 0.0,
+      "weight_decay": 0.0,
+      "output_dir": "outputs/core/G000/seed44",
+      "status": "planned"
+    }
+  ],
+  "implementation_features": [
+    "independent split/training seeds",
+    "persisted validated split indices",
+    "train-only augmentation",
+    "dropout and Adam decay switches",
+    "serial queue with validated task-level recovery",
+    "clean train evaluation and factorial summaries"
+  ]
+}

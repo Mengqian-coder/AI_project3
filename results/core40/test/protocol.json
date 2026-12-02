@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "frozen_at": "2026-11-25T19:35:13.345940+08:00",
+  "groups": [
+    "G000",
+    "G100"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "selected_configuration": "G100",
+  "submission_seed": 42,
+  "training_budget": 40,
+  "selection_rule": "highest validation accuracy, earliest exact tie; configuration selected before testing",
+  "models": [
+    {
+      "group": "G000",
+      "seed": 42,
+      "best_epoch": 10,
+      "validation_accuracy": 0.7242,
+      "validation_loss": 0.8765417738437653,
+      "checkpoint": "imports/cloud40_20261125_7d1e9695/core40/G000/seed42/attempt_001/best_model.pt",
+      "checkpoint_sha256": "d8bc60fd95aa2c1f04c6c1a12fe4342dc46b96010d735315aa12af6a20c9af13",
+      "config_sha256": "d95a7fff13e63a9d330b21cc510bffa6b3ec1ce38bebef673ed637fcbc6bad65",
+      "source_sha256": "fadf1017c62674e5329236a6c6a54c6c5ce11199b9103e82cfab412cdcd2ede0",
+      "split_sha256": "874e5ec6821a118b3be1e0c6767c5ba0a0ff21573bd0e3afcd8eaf491a93a1eb",
+      "training_gpu": "NVIDIA GeForce RTX 4090"
+    },
+    {
+      "group": "G000",
+      "seed": 43,
+      "best_epoch": 12,
+      "validation_accuracy": 0.7164,
+      "validation_loss": 1.0899484462738036,
+      "checkpoint": "imports/cloud40_20261125_7d1e9695/core40/G000/seed43/attempt_001/best_model.pt",
+      "checkpoint_sha256": "0635d28e4bbb3f238b9b456d44dc634199c927ddbd2cd05a9c99394b6319e1a8",
+      "config_sha256": "9d99fb6017ecb2e87935f7ea28ec037b5da172393491a934c8801bb9ddb50074",
+      "source_sha256": "fadf1017c62674e5329236a6c6a54c6c5ce11199b9103e82cfab412cdcd2ede0",
+      "split_sha256": "874e5ec6821a118b3be1e0c6767c5ba0a0ff21573bd0e3afcd8eaf491a93a1eb",
+      "training_gpu": "NVIDIA GeForce RTX 4090"
+    },
+    {
+      "group": "G000",
+      "seed": 44,
+      "best_epoch": 8,
+      "validation_accuracy": 0.7264,
+      "validation_loss": 0.820579298400879,
+      "checkpoint": "imports/cloud40_20261125_7d1e9695/core40/G000/seed44/attempt_001/best_model.pt",
+      "checkpoint_sha256": "c1e12c1bfacafa985c8bc4b8434d3d4201b1e94b6b5ec056466ce447d716fb9a",
+      "config_sha256": "dccc745d4aa8b2d6595dd555ca7415492e9b96407c2265297cc6047ad1e156bd",
+      "source_sha256": "fadf1017c62674e5329236a6c6a54c6c5ce11199b9103e82cfab412cdcd2ede0",
+      "split_sha256": "874e5ec6821a118b3be1e0c6767c5ba0a0ff21573bd0e3afcd8eaf491a93a1eb",
+      "training_gpu": "NVIDIA GeForce RTX 4090"
+    },
+    {
+      "group": "G100",
+      "seed": 42,
+      "best_epoch": 33,
+      "validation_accuracy": 0.78,
+      "validation_loss": 0.6578728315353394,
+      "checkpoint": "imports/cloud40_20261125_7d1e9695/core40/G100/seed42/attempt_001/best_model.pt",
+      "checkpoint_sha256": "5df429e76c1cb02623bcd8aeb3cf619c4b0e34a4a0ab2fc61353a34a22149150",
+      "config_sha256": "d54d30a2cf1dfaeafdd0d6683d86939820a7bfe65403ce21774323416d789298",
+      "source_sha256": "fadf1017c62674e5329236a6c6a54c6c5ce11199b9103e82cfab412cdcd2ede0",
+      "split_sha256": "874e5ec6821a118b3be1e0c6767c5ba0a0ff21573bd0e3afcd8eaf491a93a1eb",
+      "training_gpu": "NVIDIA GeForce RTX 4090"
+    },
+    {
+      "group": "G100",
+      "seed": 43,
+      "best_epoch": 40,
+      "validation_accuracy": 0.7846,
+      "validation_loss": 0.6487338189125061,
+      "checkpoint": "imports/cloud40_20261125_7d1e9695/core40/G100/seed43/attempt_001/best_model.pt",
+      "checkpoint_sha256": "0c5cc00fbaa18b16936747109f37c3d217f3326a1ff100bd0441b32c8bfcf623",
+      "config_sha256": "fd226a13eafce611e4db249d2e620743ba0552028901b12bfe70fd13a72e17c8",
+      "source_sha256": "fadf1017c62674e5329236a6c6a54c6c5ce11199b9103e82cfab412cdcd2ede0",
+      "split_sha256": "874e5ec6821a118b3be1e0c6767c5ba0a0ff21573bd0e3afcd8eaf491a93a1eb",
+      "training_gpu": "NVIDIA GeForce RTX 4090"
+    },
+    {
+      "group": "G100",
+      "seed": 44,
+      "best_epoch": 39,
+      "validation_accuracy": 0.7838,
+      "validation_loss": 0.634739518737793,
+      "checkpoint": "imports/cloud40_20261125_7d1e9695/core40/G100/seed44/attempt_001/best_model.pt",
+      "checkpoint_sha256": "f41a715600586f0e9aceea55674ace0fad9698d3bc91916dec26613be1f0e0ee",
+      "config_sha256": "1569a3ac5746b5b178fb39aa40a2ce74486195d7c49c4684110861d1a5c3de96",
+      "source_sha256": "fadf1017c62674e5329236a6c6a54c6c5ce11199b9103e82cfab412cdcd2ede0",
+      "split_sha256": "874e5ec6821a118b3be1e0c6767c5ba0a0ff21573bd0e3afcd8eaf491a93a1eb",
+      "training_gpu": "NVIDIA GeForce RTX 4090"
+    }
+  ],
+  "candidate_registry_snapshot": {
+    "status": "validation_selected_not_tested",
+    "configuration": "G100",
+    "submission_seed": 42,
+    "selection_rule": "highest mean best-validation accuracy across predefined three seeds; submit predefined seed42",
+    "checkpoint": "imports/cloud40_20261125_7d1e9695/core40/G100/seed42/attempt_001/best_model.pt",
+    "checkpoint_sha256": "5df429e76c1cb02623bcd8aeb3cf619c4b0e34a4a0ab2fc61353a34a22149150",
+    "validation_accuracy": 0.78,
+    "best_epoch": 33,
+    "baseline_checkpoint": "imports/cloud40_20261125_7d1e9695/core40/G000/seed42/attempt_001/best_model.pt",
+    "test_set_evaluated": false
+  },
+  "classes": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "test_samples": 10000,
+  "data_dir": "D:\\I_love_studying\\快乐数据大三上\\人工智能\\AI_project3\\data",
+  "data_file_sha256": {
+    "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831",
+    "batches.meta": "f962466ef690d46b226450fb9aadc74ba4bc64a76aa526b5827fe4bc5c7125cb"
+  },
+  "preprocessing": "ToTensor(); Normalize(mean=(0.5,0.5,0.5), std=(0.5,0.5,0.5)); no augmentation",
+  "error_examples": {
+    "seed": 42,
+    "count": 16,
+    "rules": [
+      "first errors by official test index",
+      "descending softmax confidence, ties by ascending index"
+    ],
+    "changed_predictions": "first 16 official indices in each direction"
+  },
+  "environment": {
+    "python": "3.13.16 | packaged by Anaconda, Inc. | (main, Oct  1 2026, 20:20:25) [MSC v.1942 64 bit (AMD64)]",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.4",
+    "device": "cpu",
+    "gpu": null,
+    "dtype": "float32",
+    "batch_size": 256,
+    "num_workers": 0,
+    "threads": 4,
+    "deterministic_algorithms": true
+  },
+  "script_sha256": "2757a8698d5136ef973bc0a55715a7e09b52ae023b3c14d91b73923244727c5b",
+  "no_test_driven_retuning": true
+}

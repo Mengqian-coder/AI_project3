@@ -1,0 +1,55 @@
+{
+  "status": "completed",
+  "exploratory_after_original_core_test": true,
+  "models_evaluated": 6,
+  "groups": [
+    {
+      "role": "reference",
+      "augmentation": "base",
+      "schedule": "constant",
+      "n": 3,
+      "test_accuracy_mean": 0.8013666666666667,
+      "test_accuracy_sd": 0.0036896250938724504,
+      "test_cross_entropy_mean": 0.6144699741045634,
+      "test_cross_entropy_sd": 0.013465047969556266,
+      "macro_f1_mean": 0.8009211671671381,
+      "macro_f1_sd": 0.0036821585749693526
+    },
+    {
+      "role": "candidate",
+      "augmentation": "mixup",
+      "schedule": "cosine",
+      "n": 3,
+      "test_accuracy_mean": 0.8059666666666667,
+      "test_accuracy_sd": 0.0060086049406940885,
+      "test_cross_entropy_mean": 0.5706586015224457,
+      "test_cross_entropy_sd": 0.008649557098324503,
+      "macro_f1_mean": 0.8052370838569419,
+      "macro_f1_sd": 0.0062479076403523124
+    }
+  ],
+  "paired": [
+    {
+      "seed": 42,
+      "reference_accuracy": 0.8023,
+      "candidate_accuracy": 0.8005,
+      "gain_pp": -0.18000000000000238
+    },
+    {
+      "seed": 43,
+      "reference_accuracy": 0.8045,
+      "candidate_accuracy": 0.8124,
+      "gain_pp": 0.7900000000000018
+    },
+    {
+      "seed": 44,
+      "reference_accuracy": 0.7973,
+      "candidate_accuracy": 0.805,
+      "gain_pp": 0.770000000000004
+    }
+  ],
+  "mean_gain_pp": 0.46000000000000113,
+  "sample_sd_gain_pp": 0.554346462061411,
+  "submission_seed": 42,
+  "model_set_sha256": "3f2f2e6d7dd8f789fc84d8dab8e6fac932e487fa2e1cc482c5e2bb2f58aff508"
+}
